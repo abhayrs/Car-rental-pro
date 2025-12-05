@@ -1,0 +1,72 @@
+Traceback (most recent call last):
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/manage.py", line 22, in <module>
+    main()
+    ~~~~^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/manage.py", line 18, in main
+    execute_from_command_line(sys.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/core/management/__init__.py", line 446, in execute_from_command_line
+    utility.execute()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/core/management/__init__.py", line 440, in execute
+    self.fetch_command(subcommand).run_from_argv(self.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/core/management/base.py", line 402, in run_from_argv
+    self.execute(*args, **cmd_options)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/core/management/base.py", line 448, in execute
+    output = self.handle(*args, **options)
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/core/management/base.py", line 96, in wrapped
+    res = handle_func(*args, **kwargs)
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/core/management/commands/migrate.py", line 114, in handle
+    executor = MigrationExecutor(connection, self.migration_progress_callback)
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/db/migrations/executor.py", line 18, in __init__
+    self.loader = MigrationLoader(self.connection)
+                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/db/migrations/loader.py", line 58, in __init__
+    self.build_graph()
+    ~~~~~~~~~~~~~~~~^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/db/migrations/loader.py", line 235, in build_graph
+    self.applied_migrations = recorder.applied_migrations()
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/db/migrations/recorder.py", line 81, in applied_migrations
+    if self.has_table():
+       ~~~~~~~~~~~~~~^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/db/migrations/recorder.py", line 58, in has_table
+    tables = self.connection.introspection.table_names(cursor)
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/db/backends/base/introspection.py", line 58, in table_names
+    return get_names(cursor)
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/django/db/backends/base/introspection.py", line 51, in get_names
+    for ti in self.get_table_list(cursor)
+              ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/djongo/introspection.py", line 47, in get_table_list
+    for c in cursor.db_conn.list_collection_names()
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/pymongo/database.py", line 886, in list_collection_names
+    for result in self.list_collections(session=session, **kwargs)]
+                  ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/pymongo/database.py", line 848, in list_collections
+    return self.__client._retryable_read(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        _cmd, read_pref, session)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/pymongo/mongo_client.py", line 1514, in _retryable_read
+    server = self._select_server(
+        read_pref, session, address=address)
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/pymongo/mongo_client.py", line 1346, in _select_server
+    server = topology.select_server(server_selector)
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/pymongo/topology.py", line 244, in select_server
+    return random.choice(self.select_servers(selector,
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+                                             server_selection_timeout,
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+                                             address))
+                                             ^^^^^^^^
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/pymongo/topology.py", line 202, in select_servers
+    server_descriptions = self._select_servers_loop(
+        selector, server_timeout, address)
+  File "/Users/abhay/Desktop/Car rental app/car-rental-backend/venv/lib/python3.13/site-packages/pymongo/topology.py", line 218, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+        "%s, Timeout: %ss, Topology Description: %r" %
+        (self._error_message(selector), timeout, self.description))
+pymongo.errors.ServerSelectionTimeoutError: ac-ttffks0-shard-00-01.q0dvfvz.mongodb.net:27017: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032),ac-ttffks0-shard-00-00.q0dvfvz.mongodb.net:27017: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032),ac-ttffks0-shard-00-02.q0dvfvz.mongodb.net:27017: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032), Timeout: 30s, Topology Description: <TopologyDescription id: 692f2a482d1b4738aa78793e, topology_type: ReplicaSetNoPrimary, servers: [<ServerDescription ('ac-ttffks0-shard-00-00.q0dvfvz.mongodb.net', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('ac-ttffks0-shard-00-00.q0dvfvz.mongodb.net:27017: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)')>, <ServerDescription ('ac-ttffks0-shard-00-01.q0dvfvz.mongodb.net', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('ac-ttffks0-shard-00-01.q0dvfvz.mongodb.net:27017: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)')>, <ServerDescription ('ac-ttffks0-shard-00-02.q0dvfvz.mongodb.net', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('ac-ttffks0-shard-00-02.q0dvfvz.mongodb.net:27017: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)')>]>
